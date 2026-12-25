@@ -35,3 +35,7 @@ Zoho OAuth tokens in a Catalyst by Zoho function. One Advanced I/O function in `
 - Failed calls reject with a plain object `{ statusCode, code, message }`, not an `Error`. SDK calls have no timeout. Under load they can fail with status 429.
 - The SDK sends a request again when the connection breaks, writes included. So a `DUPLICATE_VALUE` can be about your own row. Compare `lease_owner`.
 - `segment.update()` adds a missing key too. The expiry is in whole hours.
+
+## Limits
+
+- **Catalyst limits are defaults.** Do not tell the user that a limit makes something impossible. Catalyst support can raise soft limits on request (support@zohocatalyst.com). [Details](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).

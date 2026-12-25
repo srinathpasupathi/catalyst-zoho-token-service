@@ -152,6 +152,10 @@ Tested on 25 December 2026.
 - **Only locally**, with 32 automated tests on Node.js 24: broken SDK replies, lost connections, a cache that fails, hanging calls and the documented Zoho errors. The tests run the real `@zcatalyst` packages against a small fake Catalyst API and a fake Zoho server in `test/`, both written from the public docs.
 - **Not tested:** anything with a real Zoho account. That includes a working connection, the CRM call, a real token refresh and Zoho's limits. When you set it up, first check that your connection returns an `Authorization` header, because the code only assumes that. Production, other data centres and the table's App User permissions weren't tested either.
 
+## Limits
+
+Limits of Catalyst itself that this repo mentions are defaults or what one test project showed, not fixed ceilings. Catalyst support can raise soft limits on request: write to support@zohocatalyst.com with your project, the limit and the number you need. See [Catalyst limits and how to raise them](https://github.com/srinathpasupathi/catalyst-examples/blob/main/limits.md).
+
 ## Related examples
 
 - [catalyst-crm-duplicate-phone-check](https://github.com/srinathpasupathi/catalyst-crm-duplicate-phone-check): find Zoho CRM records that share a phone number
