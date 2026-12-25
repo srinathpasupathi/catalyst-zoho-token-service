@@ -1,0 +1,14 @@
+{
+  "deployment": {
+    "name": "crm_reader",
+    "stack": "node24",
+    "type": "advancedio",
+    "env_variables": {
+      "SERVICE_KEY": "replace-me",
+      "ZOHO_DC": "us",
+      "TOKEN_SOURCE": "connection",
+      "CONNECTION_NAME": "zoho_crm_read"
+    }
+  },
+  "execution": { "main": "index.js" }
+}
