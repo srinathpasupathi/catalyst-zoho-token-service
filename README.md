@@ -1,4 +1,4 @@
-# Zoho token service
+# Zoho token service on Catalyst by Zoho
 
 How to call Zoho APIs from [Catalyst by Zoho](https://catalyst.zoho.com/) functions with a valid OAuth access token: use Catalyst Connections, and only if you can't, the refresh token fallback in this repo.
 
@@ -151,6 +151,15 @@ Tested on 25 December 2026.
 - **Live, in the Development environment** (India data centre, stack `node24`): every route without a key and with a wrong key, the 404 and 405 answers, a connection that doesn't exist, and missing settings. For the fallback, 20 overlapping callers against a stand-in for Zoho inside the function: one token request each time, for a first token, a revoked one, an expiring one and a failed refresh. No reply and no log line had a token in it. The numbers are in [RESULTS.md](RESULTS.md).
 - **Only locally**, with 32 automated tests on Node.js 24: broken SDK replies, lost connections, a cache that fails, hanging calls and the documented Zoho errors. The tests run the real `@zcatalyst` packages against a small fake Catalyst API and a fake Zoho server in `test/`, both written from the public docs.
 - **Not tested:** anything with a real Zoho account. That includes a working connection, the CRM call, a real token refresh and Zoho's limits. When you set it up, first check that your connection returns an `Authorization` header, because the code only assumes that. Production, other data centres and the table's App User permissions weren't tested either.
+
+## Related examples
+
+- [catalyst-crm-duplicate-phone-check](https://github.com/srinathpasupathi/catalyst-crm-duplicate-phone-check): find Zoho CRM records that share a phone number
+- [catalyst-stripe-to-zoho-books](https://github.com/srinathpasupathi/catalyst-stripe-to-zoho-books): record Stripe payments and refunds once in Zoho Books
+- [catalyst-api-keys](https://github.com/srinathpasupathi/catalyst-api-keys): add API keys and rate limits to an API
+- [catalyst-feature-flags](https://github.com/srinathpasupathi/catalyst-feature-flags): switch features on for some users without a deployment
+
+All examples, sorted by what you want to build: [catalyst-examples](https://github.com/srinathpasupathi/catalyst-examples).
 
 ## License
 
